@@ -156,7 +156,5 @@ mb = 20
 
 print('dataset:',dataset)
 loss_train,qtst1,qtrn = train_reptile(max_epochs,mb,LR,ztrn,ptrn,ztst1,ptst1,zval,pval,zall,pall)
-# qtst1.csv: predicted abundance profile for Ztest, 25,000 X 100 species
-np.savetxt('../results/'+str(dataset)+'/qtst1.csv',qtst1,delimiter=',')
-# qtrn.csv: predicted abundance profile for Ptrain, 500 X 100 species
+np.savetxt('../results/'+str(dataset)+'/qtst1.csv',qtst,delimiter=',')
 np.savetxt('../results/'+str(dataset)+'/qtrn.csv',qtrn,delimiter=',')
