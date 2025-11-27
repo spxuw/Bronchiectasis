@@ -1,0 +1,102 @@
+# Vulnerability prediction using cNODE
+This is a Pytorch implementation of our vulnerability of bronchiectasis paper:
+
+We have tested this code for Python 3.8.13.
+
+## Contents
+
+- [Overview](#overview)
+- [Repo Contents](#repo-contents)
+- [Data type for DKI](#Data-type-for-DKI)
+- [How the use the DKI framework](#How-the-use-the-DKI-framework)
+
+# Overview
+
+We developed a data-driven deep learning approach for the prediction of microbiome community-specific vulnerability, characterized by the compositional shift induced by exogenous species introduction. 
+
+# Repo Contents
+(1) A synthetic dataset to test the vulnerability prediction framework.
+
+(2) Python code to predict the species composition using species assemblage (cNODE2).
+
+(3) Predicted species composition after ading each absent species in each sample.
+
+# Data type for framework
+## (1) Ptrain.csv: matrix of taxanomic profile of size N*M, where N is the number of taxa and M is the sample size (without header).
+
+|           | sample 1 | sample 2 | sample 3 | sample 4 |
+|-----------|----------|----------|----------|----------|
+| species 1 | 0.45     | 0.35     | 0.86     | 0.77     |
+| species 2 | 0.51     | 0        | 0        | 0        |
+| species 3 | 0        | 0.25     | 0        | 0        |
+| species 4 | 0        | 0        | 0.07     | 0        |
+| species 5 | 0        | 0        | 0        | 0.17     |
+| species 6 | 0.04     | 0.4      | 0.07     | 0.06     |
+
+## (2) Thought experiment: thought experiemt was realized by ading each absent species in each sample. This will generated three data type.
+
+* Ztest.csv: matrix of perturbed species collection of size N*C, where N is the number of taxa and C is the total perturbed samples (without header).
+
+|           | sample 1 | sample 2 | sample 3 | sample 4 | sample 5 | sample 6 | sample 7 | sample 8 | sample 9 | sample 10 | sample 11 | sample 12 |
+|-----------|----------|----------|----------|----------|----------|----------|----------|----------|----------|-----------|-----------|-----------|
+| species 1 | 0        | 1        | 1        | 0        | 1        | 1        | 0        | 1        | 1        | 0         | 1         | 1         |
+| species 2 | 1        | 0        | 1        | 0        | 0        | 0        | 0        | 0        | 0        | 0         | 0         | 0         |
+| species 3 | 0        | 0        | 0        | 1        | 0        | 1        | 0        | 0        | 0        | 0         | 0         | 0         |
+| species 4 | 0        | 0        | 0        | 0        | 0        | 0        | 1        | 0        | 1        | 0         | 0         | 0         |
+| species 5 | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        | 1         | 0         | 1         |
+| species 6 | 1        | 1        | 0        | 1        | 1        | 0        | 1        | 1        | 0        | 1         | 1         | 0         |
+
+* Species_id: a list indicating which species has been added in each sample.
+
+| species |
+|---------|
+| 1       |
+| 2       |
+| 6       |
+| 1       |
+| 3       |
+| 6       |
+| 1       |
+| 4       |
+| 6       |
+| 1       |
+| 5       |
+| 6       |
+
+* Sample_id: a list indicating which sample that the species been added.
+
+| sample |
+|--------|
+| 1      |
+| 1      |
+| 1      |
+| 2      |
+| 2      |
+| 2      |
+| 3      |
+| 3      |
+| 3      |
+| 4      |
+| 4      |
+| 4      |
+
+# How to use the DKI framework
+## Step 1: Predict species compostion using perturbed species assemblage
+Run Python code "cNODE_simulated.py" by taking Ptrain.csv and Ztest.csv as input will output the predicted microbiome composition using perturbed species colloction matrix Ztest.csv.
+The output file qtst.csv:
+
+|           | sample 1  | sample 2  | sample 3  | sample 4   | sample 5   | sample 6   | sample 7   | sample 8  | sample 9  | sample 10  | sample 11  | sample 12 |
+|-----------|-----------|-----------|-----------|------------|------------|------------|------------|-----------|-----------|------------|------------|-----------|
+| species 1 | 0.0000000 | 0.000000  | 0.0000000 | 0.92458308 | 0.92458308 | 0.92458308 | 0.9245831  | 0.4725695 | 0.4729691 | 0.91488211 | 0.8053058  | 0.8053058 |
+| species 2 | 0.8315174 | 0.0000000 | 0.000000  | 0.0000000  | 0.00000000 | 0.00000000 | 0.00000000 | 0.0000000 | 0.5274305 | 0.0000000  | 0.00000000 | 0.0000000 |
+| species 3 | 0.0000000 | 0.8287832 | 0.000000  | 0.0000000  | 0.00000000 | 0.00000000 | 0.00000000 | 0.0000000 | 0.0000000 | 0.5270309  | 0.00000000 | 0.0000000 |
+| species 4 | 0.0000000 | 0.0000000 | 0.212941  | 0.0000000  | 0.00000000 | 0.00000000 | 0.00000000 | 0.0000000 | 0.0000000 | 0.0000000  | 0.08511789 | 0.0000000 |
+| species 5 | 0.0000000 | 0.0000000 | 0.000000  | 0.4444696  | 0.00000000 | 0.00000000 | 0.00000000 | 0.0000000 | 0.0000000 | 0.0000000  | 0.00000000 | 0.1946942 |
+| species 6 | 0.1684826 | 0.1712168 | 0.787059  | 0.5555304  | 0.07541692 | 0.07541692 | 0.07541692 | 0.0754169 | 0.0000000 | 0.0000000  | 0.00000000 | 0.0000000 |
+
+## Step 2: Compute the vulnerability
+Vulnerability can be computed by the distance between original composition (in Ptrain) with new compostion (in qtst) after adding an absent species predicted by deep learning model.
+
+
+
+
