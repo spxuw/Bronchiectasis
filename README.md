@@ -7,8 +7,8 @@ We have tested this code for Python 3.8.13.
 
 - [Overview](#overview)
 - [Repo Contents](#repo-contents)
-- [Data type for DKI](#Data-type-for-DKI)
-- [How the use the DKI framework](#How-the-use-the-DKI-framework)
+- [Data type for model](#Data-type-for-DKI)
+- [How the use the framework](#How-the-use-the-DKI-framework)
 
 # Overview
 
@@ -21,7 +21,7 @@ We developed a data-driven deep learning approach for the prediction of microbio
 
 (3) Predicted species composition after ading each absent species in each sample.
 
-# Data type for framework
+# Data type for model
 ## (1) Ptrain.csv: matrix of taxanomic profile of size N*M, where N is the number of taxa and M is the sample size (without header).
 
 |           | sample 1 | sample 2 | sample 3 | sample 4 |
@@ -80,7 +80,7 @@ We developed a data-driven deep learning approach for the prediction of microbio
 | 4      |
 | 4      |
 
-# How to use the DKI framework
+# How to use the framework
 ## Step 1: Predict species compostion using perturbed species assemblage
 Run Python code "cNODE_simulated.py" by taking Ptrain.csv and Ztest.csv as input will output the predicted microbiome composition using perturbed species colloction matrix Ztest.csv.
 The output file qtst.csv:
